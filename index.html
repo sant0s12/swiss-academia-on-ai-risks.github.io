@@ -205,7 +205,7 @@
   // Features that are built but not live yet (preview: demo/index.html).
   //   qrCode:     "Show QR code" link at the top: a full-screen QR code for a colleague to scan.
   //   askToShare: after confirming, ask the signer to mention the letter to colleagues (with the QR code).
-  //   writeEmail: with askToShare, a "Write to a colleague" button: opens the signer's email program
+  //   writeEmail: with askToShare, an "Open email draft" button: opens the signer's email program
   //               with the text in TEMPLATE below.
   //   copyText:   with writeEmail, a small "copy the text" link next to it, for webmail users.
   // Set one to true to switch it on for everyone. ?demo in the URL switches them on, for that visit only.
@@ -221,31 +221,31 @@
   // The email a signer can send to colleagues (FEATURES.writeEmail), in the signer's language.
   var SITE = 'https://swiss-academia-on-ai-risks.github.io/';
   var TEMPLATE = {
-    en: { subject: 'Open letter from Swiss academia on AI risk',
+    en: { subject: 'Open letter from Swiss academia on AI risk: open for signatures',
           body: ['Dear …,', '',
             'I have signed an open letter from the Swiss academic community on the risks of frontier AI. Ahead of the 2027 AI Summit in Geneva, it calls on the Federal Council to advocate for a global agreement: red lines for the most dangerous capabilities, binding safety standards and independent evaluation.', '',
-            'I thought it might interest you. The letter is short, and signing takes two minutes:', SITE, '',
+            'I thought it might interest you. You can read and sign it directly on the website, which takes about two minutes:', SITE, '',
             'A one-page PDF to print or pass on:', SITE + 'statement.pdf', '',
             'Signatures are being collected now, before the letter is published. All signatures are in a personal capacity.', '',
             'Best regards,'] },
-    de: { subject: 'Offener Brief aus der Schweizer Wissenschaft zu KI-Risiken',
+    de: { subject: 'Offener Brief aus der Schweizer Wissenschaft zu KI-Risiken: jetzt unterschreiben',
           body: ['Liebe/r …,', '',
             'ich habe einen offenen Brief aus der Schweizer Wissenschaft zu den Risiken der fortgeschrittensten KI-Systeme unterschrieben. Mit Blick auf den KI-Gipfel 2027 in Genf fordert er den Bundesrat auf, sich für ein globales Abkommen starkzumachen: rote Linien für die gefährlichsten Fähigkeiten, verbindliche Sicherheitsstandards und unabhängige Prüfungen.', '',
-            'Es wäre schön, wenn möglichst viele Kolleginnen und Kollegen mitunterschreiben. Der Brief ist kurz, das Unterschreiben dauert zwei Minuten:', SITE + '#de', '',
+            'Es wäre schön, wenn möglichst viele Kolleginnen und Kollegen mitunterschreiben. Lesen und unterschreiben kann man den Brief direkt auf der Website, das dauert etwa zwei Minuten:', SITE + '#de', '',
             'Und hier eine einseitige PDF-Version zum Ausdrucken oder Weitergeben:', SITE + 'statement.pdf', '',
             'Die Unterschriften werden jetzt gesammelt, noch bevor der Brief veröffentlicht wird. Alle unterschreiben als Privatperson, nicht im Namen ihrer Hochschule.', '',
             'Beste Grüsse'] },
-    fr: { subject: 'Lettre ouverte du corps académique suisse sur les risques liés à l’IA',
+    fr: { subject: 'Lettre ouverte du corps académique suisse sur les risques liés à l’IA : appel à signatures',
           body: ['Cher/Chère …,', '',
             'J’ai signé une lettre ouverte du corps académique suisse sur les risques liés à l’IA de pointe. En vue du Sommet sur l’IA de 2027 à Genève, elle appelle le Conseil fédéral à plaider en faveur d’un accord mondial : des lignes rouges pour les capacités les plus dangereuses, des normes de sécurité contraignantes et une évaluation indépendante.', '',
-            'La lettre me semble mériter d’être lue. Elle est courte, et la signer prend deux minutes :', SITE + '#fr', '',
+            'La lettre me semble mériter d’être lue. On peut la lire et la signer directement sur le site, cela prend environ deux minutes :', SITE + '#fr', '',
             'Une version PDF d’une page, à imprimer ou à transmettre :', SITE + 'statement.pdf', '',
             'Les signatures sont recueillies dès maintenant, avant la publication de la lettre. Toutes les signatures sont données à titre personnel.', '',
             'Meilleures salutations,'] },
-    it: { subject: 'Lettera aperta del mondo accademico svizzero sui rischi dell’IA',
+    it: { subject: 'Lettera aperta del mondo accademico svizzero sui rischi dell’IA: raccolta firme',
           body: ['Cara/Caro …,', '',
             'ho firmato una lettera aperta del mondo accademico svizzero sui rischi dell’IA di frontiera. In vista del Vertice sull’IA del 2027 a Ginevra, chiede al Consiglio federale di impegnarsi per un accordo globale: linee rosse per le capacità più pericolose, standard di sicurezza vincolanti e valutazione indipendente.', '',
-            'Mi sembra una lettera che vale la pena leggere. È breve, e firmarla richiede due minuti:', SITE + '#it', '',
+            'Mi sembra una lettera che vale la pena leggere. Si può leggere e firmare direttamente sul sito, ci vogliono circa due minuti:', SITE + '#it', '',
             'Una versione PDF di una pagina, da stampare o inoltrare:', SITE + 'statement.pdf', '',
             'Le firme vengono raccolte ora, prima della pubblicazione della lettera. Tutte le firme sono a titolo personale.', '',
             'Cordiali saluti'] }
@@ -260,7 +260,7 @@
           showQr: 'Show QR code',
           qrLater: 'You will always find it at the top of this page.',
           writeIntro: 'Or send them a short email, we have drafted one:',
-          writeBtn: 'Write to a colleague',
+          writeBtn: 'Open email draft',
           copyBtn: 'Copy the text',
           copied: 'Copied',
           replaced: 'This confirmation link belongs to an earlier submission that you have since replaced. Please use the link in the most recent email we sent you.',
@@ -287,7 +287,7 @@
           showQr: 'Afficher le code QR',
           qrLater: 'Vous le trouverez toujours en haut de cette page (« Show QR code »).',
           writeIntro: 'Ou envoyez-leur quelques lignes, nous avons préparé un brouillon :',
-          writeBtn: 'Écrire à des collègues',
+          writeBtn: 'Ouvrir le brouillon d’e-mail',
           copyBtn: 'Copier le texte',
           copied: 'Copié',
           draftLang: 'Brouillon :', langName: 'Français',
@@ -301,7 +301,7 @@
           showQr: 'Mostra il codice QR',
           qrLater: 'Lo trova sempre in cima a questa pagina («Show QR code»).',
           writeIntro: 'Oppure invii loro qualche riga, abbiamo preparato una bozza:',
-          writeBtn: 'Scrivere ai colleghi',
+          writeBtn: 'Apri la bozza di e-mail',
           copyBtn: 'Copia il testo',
           copied: 'Copiato',
           draftLang: 'Bozza:', langName: 'Italiano',
@@ -390,7 +390,7 @@
     return note;
   }
 
-  // "Write to a colleague" opens the signer's email program with TEMPLATE filled in
+  // "Open email draft" opens the signer's email program with TEMPLATE filled in
   // (FEATURES.writeEmail). This needs an email program set up for mailto: links, which
   // webmail users often do not have: for them, "Copy the text" (FEATURES.copyText).
   function emailLine(m, lang) {
@@ -402,7 +402,6 @@
     line.appendChild(document.createTextNode(m.writeIntro + ' '));
     var write = document.createElement('a');
     write.className = 'link-btn';
-    write.textContent = m.writeBtn;
     function setHref() {
       write.href = 'mailto:?subject=' + encodeURIComponent(tpl().subject) + '&body=' + encodeURIComponent(body().replace(/\n/g, '\r\n'));
     }
@@ -413,11 +412,10 @@
       var copy = document.createElement('button');
       copy.type = 'button';
       copy.className = 'link-btn flash-copy';
-      copy.textContent = m.copyBtn;
       copy.addEventListener('click', function () {
         copyToClipboard(body()).then(function () {
-          copy.textContent = m.copied + ' ✓';
-          setTimeout(function () { copy.textContent = m.copyBtn; }, 2500);
+          copy.textContent = msgs(cur).copied + ' ✓';
+          setTimeout(setLabels, 2500);
         }, function () { // copying refused: show the text, selected, to copy by hand
           var box = line.querySelector('textarea') || line.appendChild(document.createElement('textarea'));
           box.className = 'flash-text';
@@ -430,6 +428,12 @@
       });
       line.appendChild(copy);
     }
+    function setLabels() { // the buttons speak the language of the draft they produce
+      write.textContent = msgs(cur).writeBtn;
+      write.lang = cur;
+      if (copy) { copy.textContent = msgs(cur).copyBtn; copy.lang = cur; }
+    }
+    setLabels();
     // Signers who signed in German, French or Italian can switch the draft to English,
     // for colleagues outside their language region.
     if (cur !== 'en' && m.draftLang) {
@@ -446,6 +450,7 @@
         b.addEventListener('click', function () {
           cur = opt[0];
           setHref();
+          setLabels();
           var box = line.querySelector('textarea');
           if (box) box.remove();
           mark();
