@@ -45,6 +45,14 @@
   <p>Below the “your signature is confirmed” message, a short request to mention the letter to colleagues, with a button that shows the QR code and a note that it is always at the top of the page. Since most people skip the text of the email, this is where they will actually read it.<br>
     <a href="../index.html?demo=confirmed">Open</a> · <a href="../index.html?demo=confirmed#de">DE</a> · <a href="../index.html?demo=confirmed#fr">FR</a> · <a href="../index.html?demo=confirmed#it">IT</a></p>
 
+  <h2>3b. After confirming, with an email to colleagues <span class="tag new">new</span></h2>
+  <p>As 3, plus a “Write to a colleague” button. It opens the signer’s email program with a short draft already filled in (in the signer’s language), so they only add a name and send. Works with Outlook or Apple Mail set up on the computer; with Gmail or Outlook in the browser it often opens nothing.<br>
+    <a href="../index.html?demo=confirmed-email">Open</a> · <a href="../index.html?demo=confirmed-email#de">DE</a> · <a href="../index.html?demo=confirmed-email#fr">FR</a> · <a href="../index.html?demo=confirmed-email#it">IT</a></p>
+
+  <h2>3c. As 3b, plus “Copy the text” <span class="tag new">new</span></h2>
+  <p>A small extra link that copies the draft, for people who use email in the browser.<br>
+    <a href="../index.html?demo=confirmed-email-copy">Open</a> · <a href="../index.html?demo=confirmed-email-copy#de">DE</a> · <a href="../index.html?demo=confirmed-email-copy#fr">FR</a> · <a href="../index.html?demo=confirmed-email-copy#it">IT</a></p>
+
   <h2>4. “Show QR code” on the letter page <span class="tag new">new</span></h2>
   <p>A link next to “Download as PDF”, for everyone. Tapping it fills the screen with a large QR code to the letter. Meant for phones: when the topic comes up, open the site, tap, and let the colleague scan. Tap anywhere to close.<br>
     <a href="../index.html?demo">Open</a> <span class="muted">(best tried on a phone)</span></p>
@@ -55,8 +63,8 @@
 
   <h2>Going live</h2>
   <p>In <code>index.html</code>, change<br>
-    <code>var FEATURES = { qrCode: false, askToShare: false };</code><br>
-    to <code>true</code> for either or both. The two can be switched on independently.</p>
+    <code>var FEATURES = { qrCode: false, askToShare: false, writeEmail: false, copyText: false };</code><br>
+    to <code>true</code> where wanted: <code>qrCode</code> is step 4, <code>askToShare</code> step 3, <code>writeEmail</code> adds 3b, <code>copyText</code> adds 3c.</p>
 </div>
 </body>
 </html>
