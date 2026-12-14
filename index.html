@@ -73,6 +73,9 @@
   .flash-later { display: block; margin-top: .25rem; font-size: .875em; }
   .flash-email { display: block; margin-top: .5rem; }
   .flash .link-btn.flash-copy { font-weight: normal; font-size: .875em; }
+  .flash-lang { display: block; margin-top: .25rem; font-size: .875em; }
+  .flash .flash-lang .link-btn { font-weight: normal; }
+  .flash .flash-lang .link-btn[aria-pressed="true"] { font-weight: bold; text-decoration: none; cursor: default; }
   .flash-text { display: block; width: 100%; margin-top: .5rem; font: .875rem/1.4 system-ui, sans-serif; }
   .flash .link-btn { color: inherit; font-weight: bold; }
   .demo-notice { background: #cfe2ff; border: 1px solid #9ec5fe; color: #052c65; border-radius: .375rem; padding: .75rem 1rem; margin: 0 0 1.5rem; text-align: center; }
@@ -225,13 +228,13 @@
             'A one-page PDF to print or pass on:', SITE + 'statement.pdf', '',
             'Signatures are being collected now, before the letter is published. All signatures are in a personal capacity.', '',
             'Best regards,'] },
-    de: { subject: 'Offener Brief aus der Schweizer Wissenschaft zu den Risiken von KI',
-          body: ['Hallo …', '',
-            'Ich habe einen offenen Brief aus der Schweizer Wissenschaft zu den Risiken fortgeschrittener KI unterzeichnet. Mit Blick auf den KI-Gipfel 2027 in Genf ruft er den Bundesrat dazu auf, sich für ein globales Abkommen einzusetzen: rote Linien für die gefährlichsten Fähigkeiten, verbindliche Sicherheitsstandards und unabhängige Prüfung.', '',
-            'Ich dachte, das könnte dich interessieren. Der Brief ist kurz, und die Unterzeichnung dauert zwei Minuten:', SITE + '#de', '',
-            'Eine einseitige PDF-Version zum Ausdrucken oder Weitergeben:', SITE + 'statement.pdf', '',
-            'Die Unterschriften werden jetzt gesammelt, bevor der Brief veröffentlicht wird. Alle Unterschriften erfolgen in persönlichem Namen.', '',
-            'Herzliche Grüsse'] },
+    de: { subject: 'Offener Brief aus der Schweizer Wissenschaft zu KI-Risiken',
+          body: ['Liebe/r …,', '',
+            'ich habe einen offenen Brief aus der Schweizer Wissenschaft zu den Risiken der fortgeschrittensten KI-Systeme unterschrieben. Mit Blick auf den KI-Gipfel 2027 in Genf fordert er den Bundesrat auf, sich für ein globales Abkommen starkzumachen: rote Linien für die gefährlichsten Fähigkeiten, verbindliche Sicherheitsstandards und unabhängige Prüfungen.', '',
+            'Es wäre schön, wenn möglichst viele Kolleginnen und Kollegen mitunterschreiben. Der Brief ist kurz, das Unterschreiben dauert zwei Minuten:', SITE + '#de', '',
+            'Und hier eine einseitige PDF-Version zum Ausdrucken oder Weitergeben:', SITE + 'statement.pdf', '',
+            'Die Unterschriften werden jetzt gesammelt, noch bevor der Brief veröffentlicht wird. Alle unterschreiben als Privatperson, nicht im Namen ihrer Hochschule.', '',
+            'Beste Grüsse'] },
     fr: { subject: 'Lettre ouverte du corps académique suisse sur les risques liés à l’IA',
           body: ['Cher/Chère …,', '',
             'J’ai signé une lettre ouverte du corps académique suisse sur les risques liés à l’IA de pointe. En vue du Sommet sur l’IA de 2027 à Genève, elle appelle le Conseil fédéral à plaider en faveur d’un accord mondial : des lignes rouges pour les capacités les plus dangereuses, des normes de sécurité contraignantes et une évaluation indépendante.', '',
@@ -265,14 +268,15 @@
     de: { thanks: 'Vielen Dank für Ihre Unterschrift! Wir haben Ihnen eine E-Mail geschickt. Bitte bestätigen Sie Ihre Unterschrift über den Link darin (falls sie nicht innert weniger Minuten ankommt, sehen Sie bitte im Spam-Ordner nach).',
           thanksReply: 'Vielen Dank für Ihre Unterschrift! Wir haben Ihnen eine E-Mail geschickt. Bitte antworten Sie darauf, um Ihre Unterschrift zu bestätigen.',
           confirming: 'Ihre Unterschrift wird bestätigt …',
-          confirmed: 'Vielen Dank, Ihre Unterschrift ist bestätigt. Wir informieren Sie, sobald der Brief veröffentlicht wird.',
-          share: 'Wenn das Thema im Kollegium aufkommt, bewirkt ein Wort von Ihnen am meisten. Mit diesem QR-Code können Ihre Kolleginnen und Kollegen den Brief lesen und unterzeichnen:',
+          confirmed: 'Vielen Dank, Ihre Unterschrift ist bestätigt. Wir melden uns, sobald der Brief veröffentlicht ist.',
+          share: 'Am meisten bewirkt ein persönliches Wort unter Kolleginnen und Kollegen. Über diesen QR-Code können sie den Brief gleich lesen und unterschreiben:',
           showQr: 'QR-Code anzeigen',
-          qrLater: 'Sie finden ihn jederzeit oben auf dieser Seite («Show QR code»).',
-          writeIntro: 'Oder schicken Sie ihnen ein paar Zeilen, wir haben einen Entwurf vorbereitet:',
-          writeBtn: 'Kolleg:innen anschreiben',
+          qrLater: 'Sie finden den Code jederzeit oben auf dieser Seite unter «Show QR code».',
+          writeIntro: 'Oder schreiben Sie ihnen kurz, einen Entwurf haben wir vorbereitet:',
+          writeBtn: 'E-Mail-Entwurf öffnen',
           copyBtn: 'Text kopieren',
           copied: 'Kopiert',
+          draftLang: 'Entwurf:', langName: 'Deutsch',
           replaced: 'Dieser Bestätigungslink gehört zu einer früheren Eingabe, die Sie inzwischen ersetzt haben. Bitte verwenden Sie den Link aus der neuesten E-Mail.',
           failed: 'Dieser Bestätigungslink konnte leider nicht überprüft werden. Bitte kontaktieren Sie uns, damit wir Ihre Unterschrift manuell bestätigen können.' },
     fr: { thanks: 'Merci pour votre signature ! Nous vous avons envoyé un e-mail. Veuillez confirmer votre signature via le lien qu’il contient (si vous ne le recevez pas d’ici quelques minutes, vérifiez vos spams).',
@@ -286,6 +290,7 @@
           writeBtn: 'Écrire à des collègues',
           copyBtn: 'Copier le texte',
           copied: 'Copié',
+          draftLang: 'Brouillon :', langName: 'Français',
           replaced: 'Ce lien de confirmation correspond à un envoi antérieur que vous avez remplacé depuis. Veuillez utiliser le lien du dernier e-mail que nous vous avons envoyé.',
           failed: 'Désolés, ce lien de confirmation n’a pas pu être vérifié. Veuillez nous contacter afin que nous confirmions votre signature manuellement.' },
     it: { thanks: 'Grazie per la sua firma! Le abbiamo inviato un’e-mail. La preghiamo di confermare la firma tramite il link contenuto (se non arriva entro pochi minuti, controlli la cartella spam).',
@@ -299,6 +304,7 @@
           writeBtn: 'Scrivere ai colleghi',
           copyBtn: 'Copia il testo',
           copied: 'Copiato',
+          draftLang: 'Bozza:', langName: 'Italiano',
           replaced: 'Questo link di conferma appartiene a un invio precedente che ha nel frattempo sostituito. La preghiamo di usare il link dell’e-mail più recente.',
           failed: 'Purtroppo non è stato possibile verificare questo link di conferma. La preghiamo di contattarci per confermare la firma manualmente.' }
   };
@@ -380,22 +386,27 @@
       later.textContent = m.qrLater;
       note.appendChild(later);
     }
-    if (FEATURES.writeEmail) note.appendChild(emailLine(m, TEMPLATE[lang] || TEMPLATE.en));
+    if (FEATURES.writeEmail) note.appendChild(emailLine(m, lang));
     return note;
   }
 
   // "Write to a colleague" opens the signer's email program with TEMPLATE filled in
   // (FEATURES.writeEmail). This needs an email program set up for mailto: links, which
   // webmail users often do not have: for them, "Copy the text" (FEATURES.copyText).
-  function emailLine(m, tpl) {
-    var body = tpl.body.join('\n');
+  function emailLine(m, lang) {
+    var cur = TEMPLATE[lang] ? lang : 'en';
+    function tpl() { return TEMPLATE[cur]; }
+    function body() { return tpl().body.join('\n'); }
     var line = document.createElement('span');
     line.className = 'flash-email';
     line.appendChild(document.createTextNode(m.writeIntro + ' '));
     var write = document.createElement('a');
     write.className = 'link-btn';
     write.textContent = m.writeBtn;
-    write.href = 'mailto:?subject=' + encodeURIComponent(tpl.subject) + '&body=' + encodeURIComponent(body.replace(/\n/g, '\r\n'));
+    function setHref() {
+      write.href = 'mailto:?subject=' + encodeURIComponent(tpl().subject) + '&body=' + encodeURIComponent(body().replace(/\n/g, '\r\n'));
+    }
+    setHref();
     line.appendChild(write);
     if (FEATURES.copyText) {
       line.appendChild(document.createTextNode(' · '));
@@ -404,7 +415,7 @@
       copy.className = 'link-btn flash-copy';
       copy.textContent = m.copyBtn;
       copy.addEventListener('click', function () {
-        copyToClipboard(body).then(function () {
+        copyToClipboard(body()).then(function () {
           copy.textContent = m.copied + ' ✓';
           setTimeout(function () { copy.textContent = m.copyBtn; }, 2500);
         }, function () { // copying refused: show the text, selected, to copy by hand
@@ -412,12 +423,40 @@
           box.className = 'flash-text';
           box.readOnly = true;
           box.rows = 10;
-          box.value = body;
+          box.value = body();
           box.focus();
           box.select();
         });
       });
       line.appendChild(copy);
+    }
+    // Signers who signed in German, French or Italian can switch the draft to English,
+    // for colleagues outside their language region.
+    if (cur !== 'en' && m.draftLang) {
+      var sw = document.createElement('small');
+      sw.className = 'flash-lang';
+      sw.appendChild(document.createTextNode(m.draftLang + ' '));
+      [[cur, m.langName], ['en', 'English']].forEach(function (opt, i) {
+        if (i) sw.appendChild(document.createTextNode(' · '));
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'link-btn';
+        b.lang = opt[0];
+        b.textContent = opt[1];
+        b.addEventListener('click', function () {
+          cur = opt[0];
+          setHref();
+          var box = line.querySelector('textarea');
+          if (box) box.remove();
+          mark();
+        });
+        sw.appendChild(b);
+      });
+      function mark() {
+        sw.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.lang === cur)); });
+      }
+      mark();
+      line.appendChild(sw);
     }
     return line;
   }
