@@ -5,7 +5,7 @@ Served at https://swiss-academia-on-ai-risks.github.io/
 - Signing form (Tally): https://tally.so/r/Gez9Wj – opens as a pop-up from the "Sign the letter" button
 - `signing/` – Apps Script for the magic-link confirmation email (setup in `signing/README.md`)
 - `index.html` – the open letter page (style modelled on ai-security-letter.org)
-- `statement.pdf` – downloadable PDF
+- `statement.pdf` – downloadable, printable PDF (QR code links to the site)
 - `pdf-source.html` – source for the PDF. Regenerate with:
 
 ```
