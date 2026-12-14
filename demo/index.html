@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Demos: asking signers to spread the word</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 2rem 0; color: #212529; font-family: "Times New Roman", Times, serif; font-size: 1rem; line-height: 1.5; }
+  .wrap { max-width: 800px; margin: 0 auto; padding: 0 1rem; }
+  @media (min-width: 576px) { .wrap { padding: 0 2rem; } }
+  a { color: #0d6efd; }
+  h1 { font-size: 1.75rem; font-weight: 500; line-height: 1.2; margin: 0 0 1rem; }
+  h2 { font-size: 1.15rem; margin: 2rem 0 .25rem; }
+  p { margin: 0 0 .75rem; }
+  .tag { display: inline-block; font-family: system-ui, sans-serif; font-size: .75rem; font-weight: 600; padding: .1rem .45rem; border-radius: .25rem; vertical-align: .15rem; margin-left: .35rem; }
+  .new { background: #d1e7dd; color: #0a3622; }
+  .same { background: #e9ecef; color: #495057; }
+  .note { background: #fff3cd; border: 1px solid #ffe69c; color: #664d03; border-radius: .375rem; padding: .75rem 1rem; margin: 1.5rem 0; }
+  code { font-size: .9em; background: #f1f3f5; padding: .1rem .3rem; border-radius: .25rem; }
+  .muted { color: #6c757d; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Demos: asking signers to spread the word</h1>
+  <p>The idea is that professors who sign also mention the letter to colleagues, and can show them a QR code on their phone to scan, instead of typing a URL or writing another email.</p>
+  <p>The new parts are built into the letter page but switched off, so visitors of the live page see no change. The links below open the real page with <code>?demo</code>, which switches them on for that visit only.</p>
+
+  <p class="note">The “Sign the letter” button in these demos opens the real form. Please do not submit test signatures.</p>
+
+  <p class="muted">The signer’s path, step by step:</p>
+
+  <h2>1. After submitting the form <span class="tag same">unchanged</span></h2>
+  <p>The banner a signer sees on the letter page after submitting the form.<br>
+    <a href="../index.html?demo=signed">Open</a> · <a href="../index.html?demo=signed#de">DE</a> · <a href="../index.html?demo=signed#fr">FR</a> · <a href="../index.html?demo=signed#it">IT</a></p>
+
+  <h2>2. The confirmation email <span class="tag same">unchanged</span></h2>
+  <p>A snapshot of the email with sample data. Most people will only click the button, which in the demo leads to step&nbsp;3.<br>
+    <a href="email-en.html">EN</a> · <a href="email-de.html">DE</a> · <a href="email-fr.html">FR</a> · <a href="email-it.html">IT</a></p>
+
+  <h2>3. After confirming <span class="tag new">new</span></h2>
+  <p>Below the “your signature is confirmed” message, a short request to mention the letter to colleagues, with a button that shows the QR code. Since most people skip the text of the email, this is where they will actually read it.<br>
+    <a href="../index.html?demo=confirmed">Open</a> · <a href="../index.html?demo=confirmed#de">DE</a> · <a href="../index.html?demo=confirmed#fr">FR</a> · <a href="../index.html?demo=confirmed#it">IT</a></p>
+
+  <h2>4. “Show QR code” on the letter page <span class="tag new">new</span></h2>
+  <p>A link next to “Download as PDF”, for everyone. Tapping it fills the screen with a large QR code to the letter. Meant for phones: when the topic comes up, open the site, tap, and let the colleague scan. Tap anywhere to close.<br>
+    <a href="../index.html?demo">Open</a> <span class="muted">(best tried on a phone)</span></p>
+
+  <h2>5. The PDF <span class="tag same">unchanged</span></h2>
+  <p>One page with a small QR code at the bottom. Good for printing, notice boards and faculty meetings; too small to show on a phone.<br>
+    <a href="../statement.pdf">Open</a></p>
+
+  <h2>Going live</h2>
+  <p>In <code>index.html</code>, change<br>
+    <code>var FEATURES = { qrCode: false, askToShare: false };</code><br>
+    to <code>true</code> for either or both. The two can be switched on independently.</p>
+</div>
+</body>
+</html>

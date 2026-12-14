@@ -67,6 +67,20 @@
   .flash { background: #d1e7dd; border: 1px solid #a3cfbb; color: #0a3622; border-radius: .375rem; padding: .75rem 1rem; margin: 0 0 1.5rem; text-align: center; }
   .flash.error { background: #f8d7da; border-color: #f1aeb5; color: #58151c; }
   .flash[hidden] { display: none; }
+  .link-btn { background: none; border: 0; padding: 0; font: inherit; color: #0d6efd; text-decoration: underline; cursor: pointer; }
+  .link-btn:hover { color: #0a58ca; }
+  .flash-share { display: block; margin-top: .5rem; }
+  .flash .link-btn { color: inherit; font-weight: bold; }
+  .demo-notice { background: #cfe2ff; border: 1px solid #9ec5fe; color: #052c65; border-radius: .375rem; padding: .75rem 1rem; margin: 0 0 1.5rem; text-align: center; }
+  .demo-notice a { color: inherit; }
+  #qr-dialog { border: 0; padding: 0; margin: 0; width: 100%; height: 100%; max-width: none; max-height: none; background: #fff; color: #212529; }
+  #qr-dialog::backdrop { background: #fff; }
+  #qr-dialog:focus { outline: none; }
+  #qr-dialog .qr-inner { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 1.5rem; text-align: center; cursor: pointer; }
+  #qr-dialog svg { width: min(85vw, 65vh, 480px); height: auto; display: block; shape-rendering: crispEdges; }
+  #qr-dialog .qr-head { font-size: 1.5rem; margin: 1.25rem 0 .25rem; }
+  #qr-dialog .qr-url { margin: 0; color: #6c757d; word-break: break-all; }
+  #qr-dialog .qr-close { position: absolute; top: .75rem; right: 1rem; background: none; border: 0; font-size: 2.25rem; line-height: 1; color: #6c757d; cursor: pointer; }
   .draft-notice { background: #fff3cd; border: 1px solid #ffe69c; color: #664d03; border-radius: .375rem; padding: .75rem 1rem; margin: 0 0 1.5rem; text-align: center; }
 </style>
 </head>
@@ -78,7 +92,7 @@
   <p class="center lead">December 2026</p>
   <p class="center">
     <a href="#media-contacts">Are you a journalist? Click here for a list of media contacts.</a><br>
-    <a href="statement.pdf" download="Open-Letter-on-AI-Risk.pdf">Download as PDF</a>
+    <a href="statement.pdf" download="Open-Letter-on-AI-Risk.pdf">Download as PDF</a><span id="qr-link" hidden> · <button type="button" class="link-btn" id="show-qr">Show QR code</button></span>
   </p>
   <p class="center">English · <a href="#de" hreflang="de">Deutsch</a> · <a href="#fr" hreflang="fr">Français</a> · <a href="#it" hreflang="it">Italiano</a></p>
 
@@ -164,6 +178,14 @@
     The opening sentence is adapted from the <a href="https://aistatement.com/work/statement-on-ai-extinction-risk">Statement on AI Extinction Risk</a> (Center for AI Safety, 2023).
   </p>
 </div>
+<dialog id="qr-dialog" tabindex="-1" aria-label="QR code linking to this letter">
+  <button type="button" class="qr-close" aria-label="Close">×</button>
+  <div class="qr-inner">
+    <svg viewBox="-4 -4 41 41" role="img" aria-label="QR code: swiss-academia-on-ai-risks.github.io"><path stroke="#000" d="M0 0.5h7m1 0h3m1 0h3m2 0h3m1 0h4m1 0h7m-33 1h1m5 0h1m2 0h1m1 0h1m3 0h1m2 0h1m1 0h5m1 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m1 0h3m1 0h3m1 0h2m6 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m5 0h1m1 0h2m4 0h2m2 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m5 0h2m1 0h2m1 0h1m1 0h4m2 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m1 0h1m2 0h1m4 0h1m2 0h1m1 0h2m1 0h1m1 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-25 1h3m1 0h1m1 0h2m1 0h5m2 0h1m-24 1h1m1 0h1m1 0h4m1 0h1m1 0h1m2 0h2m1 0h2m1 0h1m1 0h1m1 0h3m1 0h2m1 0h1m-31 1h2m3 0h1m3 0h1m1 0h2m1 0h2m2 0h2m2 0h4m3 0h2m-33 1h2m1 0h2m1 0h1m1 0h3m2 0h3m2 0h2m2 0h1m2 0h1m1 0h2m1 0h3m-33 1h3m1 0h2m1 0h1m1 0h2m3 0h2m3 0h1m1 0h1m1 0h1m2 0h1m1 0h2m1 0h1m-32 1h1m5 0h1m2 0h2m2 0h3m2 0h4m2 0h3m2 0h1m1 0h1m-32 1h6m1 0h2m3 0h1m3 0h1m2 0h4m1 0h3m1 0h1m1 0h3m-32 1h6m5 0h1m7 0h1m1 0h5m3 0h2m-31 1h1m2 0h1m3 0h1m1 0h3m1 0h1m1 0h2m1 0h1m1 0h2m1 0h1m1 0h2m3 0h1m-32 1h1m3 0h1m1 0h1m1 0h1m4 0h1m1 0h1m1 0h1m2 0h4m2 0h1m1 0h1m2 0h1m-32 1h6m1 0h1m3 0h1m6 0h1m4 0h2m2 0h1m1 0h1m1 0h1m-32 1h1m1 0h1m2 0h2m1 0h2m1 0h3m2 0h1m1 0h1m3 0h1m3 0h1m3 0h3m-23 1h2m1 0h2m2 0h1m2 0h4m1 0h3m3 0h2m-33 1h2m2 0h1m1 0h3m1 0h1m1 0h1m1 0h2m1 0h2m2 0h1m2 0h2m1 0h1m3 0h2m-32 1h1m2 0h1m4 0h1m3 0h1m6 0h3m2 0h2m2 0h1m1 0h2m-33 1h3m3 0h6m1 0h3m2 0h4m3 0h3m1 0h2m1 0h1m-32 1h3m1 0h1m1 0h1m1 0h1m3 0h3m5 0h3m4 0h2m2 0h1m-33 1h1m5 0h2m1 0h8m1 0h4m2 0h5m2 0h1m-24 1h3m1 0h1m2 0h1m3 0h6m3 0h2m2 0h1m-33 1h7m1 0h1m3 0h2m10 0h1m1 0h1m1 0h4m-32 1h1m5 0h1m1 0h1m1 0h1m5 0h1m1 0h5m1 0h1m3 0h1m-29 1h1m1 0h3m1 0h1m2 0h1m1 0h1m7 0h4m1 0h6m-30 1h1m1 0h3m1 0h1m1 0h1m1 0h2m1 0h1m1 0h3m2 0h2m1 0h2m1 0h1m1 0h1m1 0h2m-32 1h1m1 0h3m1 0h1m2 0h1m1 0h2m1 0h1m2 0h2m1 0h1m1 0h4m2 0h3m1 0h1m-33 1h1m5 0h1m1 0h3m3 0h1m1 0h4m1 0h1m2 0h1m1 0h1m2 0h1m-30 1h7m7 0h5m2 0h1m2 0h3m1 0h2m1 0h1"/></svg>
+    <p class="qr-head">Scan to read and sign the letter</p>
+    <p class="qr-url">swiss-academia-on-ai-risks.github.io</p>
+  </div>
+</dialog>
 <script async src="https://tally.so/widgets/embed.js"></script>
 <script>
   // Signing flow: Tally opens as a pop-up over this page; after submitting,
@@ -173,35 +195,52 @@
   var TALLY_FORM_ID = 'Gez9Wj';
   var CONFIRM_ENDPOINT = 'https://script.google.com/macros/s/AKfycbywP9SunYbuxnbt1UvhGhysb7luI6uRmd6BRUAhp_BRfRmpXD6plgRhY1OIMbUkYikC/exec'; // Apps Script web app (signing/Code.gs)
 
+  // Features that are built but not live yet (preview: demo/index.html).
+  //   qrCode:     "Show QR code" link at the top: a full-screen QR code for a colleague to scan.
+  //   askToShare: after confirming, ask the signer to mention the letter to colleagues (with the QR code).
+  // Set one to true to switch it on for everyone. ?demo in the URL switches all of them on, for that visit only.
+  var FEATURES = { qrCode: false, askToShare: false };
+  var DEMO = new URLSearchParams(location.search).get('demo'); // null without ?demo
+  if (DEMO !== null) { FEATURES.qrCode = true; FEATURES.askToShare = true; }
+
   var MSG = {
     en: { thanks: 'Thank you for signing! We have sent you an email. Please confirm your signature with the link in it (check your spam folder if it does not arrive within a few minutes).',
           thanksReply: 'Thank you for signing! We have sent you an email. Please reply to it to confirm your signature.',
           confirming: 'Confirming your signature …',
           confirmed: 'Thank you, your signature is confirmed. We will let you know when the letter is published.',
+          share: 'If the topic comes up with colleagues, a word from you makes the biggest difference. They can scan this QR code to read and sign the letter:',
+          showQr: 'Show QR code',
           replaced: 'This confirmation link belongs to an earlier submission that you have since replaced. Please use the link in the most recent email we sent you.',
           failed: 'Sorry, this confirmation link could not be verified. Please contact us so we can confirm your signature manually.' },
     de: { thanks: 'Vielen Dank für Ihre Unterschrift! Wir haben Ihnen eine E-Mail geschickt. Bitte bestätigen Sie Ihre Unterschrift über den Link darin (falls sie nicht innert weniger Minuten ankommt, sehen Sie bitte im Spam-Ordner nach).',
           thanksReply: 'Vielen Dank für Ihre Unterschrift! Wir haben Ihnen eine E-Mail geschickt. Bitte antworten Sie darauf, um Ihre Unterschrift zu bestätigen.',
           confirming: 'Ihre Unterschrift wird bestätigt …',
           confirmed: 'Vielen Dank, Ihre Unterschrift ist bestätigt. Wir informieren Sie, sobald der Brief veröffentlicht wird.',
+          share: 'Wenn das Thema im Kollegium aufkommt, bewirkt ein Wort von Ihnen am meisten. Mit diesem QR-Code können Ihre Kolleginnen und Kollegen den Brief lesen und unterzeichnen:',
+          showQr: 'QR-Code anzeigen',
           replaced: 'Dieser Bestätigungslink gehört zu einer früheren Eingabe, die Sie inzwischen ersetzt haben. Bitte verwenden Sie den Link aus der neuesten E-Mail.',
           failed: 'Dieser Bestätigungslink konnte leider nicht überprüft werden. Bitte kontaktieren Sie uns, damit wir Ihre Unterschrift manuell bestätigen können.' },
     fr: { thanks: 'Merci pour votre signature ! Nous vous avons envoyé un e-mail. Veuillez confirmer votre signature via le lien qu’il contient (si vous ne le recevez pas d’ici quelques minutes, vérifiez vos spams).',
           thanksReply: 'Merci pour votre signature ! Nous vous avons envoyé un e-mail. Veuillez y répondre pour confirmer votre signature.',
           confirming: 'Confirmation de votre signature …',
           confirmed: 'Merci, votre signature est confirmée. Nous vous informerons de la publication de la lettre.',
+          share: 'Si le sujet est abordé entre collègues, un mot de votre part est ce qui compte le plus. Avec ce code QR, ils peuvent lire et signer la lettre :',
+          showQr: 'Afficher le code QR',
           replaced: 'Ce lien de confirmation correspond à un envoi antérieur que vous avez remplacé depuis. Veuillez utiliser le lien du dernier e-mail que nous vous avons envoyé.',
           failed: 'Désolés, ce lien de confirmation n’a pas pu être vérifié. Veuillez nous contacter afin que nous confirmions votre signature manuellement.' },
     it: { thanks: 'Grazie per la sua firma! Le abbiamo inviato un’e-mail. La preghiamo di confermare la firma tramite il link contenuto (se non arriva entro pochi minuti, controlli la cartella spam).',
           thanksReply: 'Grazie per la sua firma! Le abbiamo inviato un’e-mail. La preghiamo di rispondere per confermare la firma.',
           confirming: 'Conferma della firma in corso …',
           confirmed: 'Grazie, la sua firma è confermata. La informeremo quando la lettera sarà pubblicata.',
+          share: 'Se l’argomento emerge tra colleghi, una sua parola è ciò che conta di più. Con questo codice QR possono leggere e firmare la lettera:',
+          showQr: 'Mostra il codice QR',
           replaced: 'Questo link di conferma appartiene a un invio precedente che ha nel frattempo sostituito. La preghiamo di usare il link dell’e-mail più recente.',
           failed: 'Purtroppo non è stato possibile verificare questo link di conferma. La preghiamo di contattarci per confermare la firma manualmente.' }
   };
-  function flash(text, isError) {
+  function flash(text, isError, extra) {
     var el = document.getElementById('flash');
     el.textContent = text;
+    if (extra) el.appendChild(extra);
     el.className = 'flash' + (isError ? ' error' : '');
     el.hidden = false;
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -235,9 +274,40 @@
     flash(m.confirming);
     fetch(CONFIRM_ENDPOINT + '?id=' + encodeURIComponent(id) + '&t=' + encodeURIComponent(t))
       .then(function (r) { return r.json(); })
-      .then(function (res) { if (res && res.ok) flash(m.confirmed); else flash(res && res.reason === 'replaced' ? m.replaced : m.failed, true); })
+      .then(function (res) { if (res && res.ok) flash(m.confirmed, false, shareNote(m)); else flash(res && res.reason === 'replaced' ? m.replaced : m.failed, true); })
       .catch(function () { flash(m.failed, true); });
   })();
+
+  // "Show QR code": a full-screen QR code, so a signer can let a colleague
+  // scan it from their phone. Tap anywhere or press Esc to close.
+  function qrSupported() { return !!document.getElementById('qr-dialog').showModal; } // false in very old browsers
+  function showQr() {
+    var dlg = document.getElementById('qr-dialog');
+    dlg.showModal();
+    dlg.focus();
+  }
+  (function qrDialog() {
+    if (!qrSupported()) return;
+    var dlg = document.getElementById('qr-dialog');
+    dlg.addEventListener('click', function () { dlg.close(); });
+    document.getElementById('show-qr').addEventListener('click', showQr);
+    if (FEATURES.qrCode) document.getElementById('qr-link').hidden = false;
+  })();
+
+  // After confirming: the request to mention the letter to colleagues (FEATURES.askToShare).
+  function shareNote(m) {
+    if (!FEATURES.askToShare || !qrSupported()) return null;
+    var note = document.createElement('span');
+    note.className = 'flash-share';
+    note.appendChild(document.createTextNode(m.share + ' '));
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'link-btn';
+    btn.textContent = m.showQr;
+    btn.addEventListener('click', showQr);
+    note.appendChild(btn);
+    return note;
+  }
 
   function openLang() {
     var el = location.hash && document.getElementById(location.hash.slice(1));
@@ -245,6 +315,23 @@
   }
   window.addEventListener('hashchange', openLang);
   openLang();
+
+  // ?demo: preview the features above (links in demo/index.html).
+  // ?demo=signed and ?demo=confirmed show the messages after signing and after confirming.
+  (function demo() {
+    if (DEMO === null) return;
+    var notice = document.createElement('p');
+    notice.className = 'demo-notice';
+    notice.innerHTML = '<strong>Demo.</strong> This page shows features that are not live yet. <a href="demo/index.html">All demos</a>';
+    var flashEl = document.getElementById('flash');
+    flashEl.parentNode.insertBefore(notice, flashEl);
+    var m = msgs((location.hash || '#en').slice(1));
+    if (DEMO === 'signed') flash(m.thanks);
+    if (DEMO === 'confirmed') { // like the real confirmation: a moment of "Confirming …" first
+      flash(m.confirming);
+      setTimeout(function () { flash(m.confirmed, false, shareNote(m)); }, 800);
+    }
+  })();
 </script>
 </body>
 </html>
