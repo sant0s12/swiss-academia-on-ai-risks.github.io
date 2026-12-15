@@ -27,7 +27,7 @@
 <div class="wrap">
   <h1>Demos: asking signers to spread the word</h1>
   <p>The idea is that professors who sign also mention the letter to colleagues, and can show them a QR code on their phone to scan, instead of typing a URL or writing another email.</p>
-  <p>The new parts are built into the letter page but switched off, so visitors of the live page see no change. The links below open the real page with <code>?demo</code>, which switches them on for that visit only.</p>
+  <p>Variant 3c and the QR code link (4) are live since 15 December 2026; variants 3 and 3b were the alternatives. The links below open the real page with <code>?demo</code>, which shows each screen with sample data, for that visit only.</p>
 
   <p class="note">The “Sign the letter” button in these demos opens the real form. Please do not submit test signatures.</p>
 
@@ -41,19 +41,19 @@
   <p>A snapshot of the email with sample data. Most people will only click the button, which in the demo leads to step&nbsp;3.<br>
     <a href="email-en.html">EN</a> · <a href="email-de.html">DE</a> · <a href="email-fr.html">FR</a> · <a href="email-it.html">IT</a></p>
 
-  <h2>3. After confirming <span class="tag new">new</span></h2>
+  <h2>3. After confirming <span class="tag same">not chosen</span></h2>
   <p>Below the “your signature is confirmed” message, a short request to mention the letter to colleagues, with a button that shows the QR code and a note that it is always at the top of the page. Since most people skip the text of the email, this is where they will actually read it.<br>
     <a href="../index.html?demo=confirmed">Open</a> · <a href="../index.html?demo=confirmed#de">DE</a> · <a href="../index.html?demo=confirmed#fr">FR</a> · <a href="../index.html?demo=confirmed#it">IT</a></p>
 
-  <h2>3b. After confirming, with an email to colleagues <span class="tag new">new</span></h2>
+  <h2>3b. After confirming, with an email to colleagues <span class="tag same">not chosen</span></h2>
   <p>As 3, plus an “Open email draft” button. It opens the signer’s email program with a short draft already filled in (in the signer’s language), so they only add a name and send. Works with Outlook or Apple Mail set up on the computer; with Gmail or Outlook in the browser it often opens nothing.<br>
     <a href="../index.html?demo=confirmed-email">Open</a> · <a href="../index.html?demo=confirmed-email#de">DE</a> · <a href="../index.html?demo=confirmed-email#fr">FR</a> · <a href="../index.html?demo=confirmed-email#it">IT</a></p>
 
-  <h2>3c. As 3b, plus “Copy the text” <span class="tag new">new</span></h2>
+  <h2>3c. As 3b, plus “Copy the text” <span class="tag new">live</span></h2>
   <p>A small extra link that copies the draft, for people who use email in the browser.<br>
     <a href="../index.html?demo=confirmed-email-copy">Open</a> · <a href="../index.html?demo=confirmed-email-copy#de">DE</a> · <a href="../index.html?demo=confirmed-email-copy#fr">FR</a> · <a href="../index.html?demo=confirmed-email-copy#it">IT</a></p>
 
-  <h2>4. “Show QR code” on the letter page <span class="tag new">new</span></h2>
+  <h2>4. “Show QR code” on the letter page <span class="tag new">live</span></h2>
   <p>A link next to “Download as PDF”, for everyone. Tapping it fills the screen with a large QR code to the letter. Meant for phones: when the topic comes up, open the site, tap, and let the colleague scan. Tap anywhere to close.<br>
     <a href="../index.html?demo">Open</a> <span class="muted">(best tried on a phone)</span></p>
 
@@ -61,10 +61,10 @@
   <p>One page with a small QR code at the bottom. Good for printing, notice boards and faculty meetings; too small to show on a phone.<br>
     <a href="../statement.pdf">Open</a></p>
 
-  <h2>Going live</h2>
-  <p>In <code>index.html</code>, change<br>
-    <code>var FEATURES = { qrCode: false, askToShare: false, writeEmail: false, copyText: false };</code><br>
-    to <code>true</code> where wanted: <code>qrCode</code> is step 4, <code>askToShare</code> step 3, <code>writeEmail</code> adds 3b, <code>copyText</code> adds 3c.</p>
+  <h2>Switching parts on and off</h2>
+  <p>In <code>index.html</code>, currently<br>
+    <code>var FEATURES = { qrCode: true, askToShare: true, writeEmail: true, copyText: true };</code><br>
+    <code>false</code> switches a part off: <code>qrCode</code> is step 4, <code>askToShare</code> step 3, <code>writeEmail</code> adds 3b, <code>copyText</code> adds 3c.</p>
 </div>
 </body>
 </html>

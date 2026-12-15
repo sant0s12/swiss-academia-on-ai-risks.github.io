@@ -208,14 +208,14 @@
   //   writeEmail: with askToShare, an "Open email draft" button: opens the signer's email program
   //               with the text in TEMPLATE below.
   //   copyText:   with writeEmail, a small "copy the text" link next to it, for webmail users.
-  // Set one to true to switch it on for everyone. ?demo in the URL switches them on, for that visit only.
-  var FEATURES = { qrCode: false, askToShare: false, writeEmail: false, copyText: false };
+  // true = live for everyone. With ?demo in the URL, the demo variant decides, for that visit only.
+  var FEATURES = { qrCode: true, askToShare: true, writeEmail: true, copyText: true };
   var DEMO = new URLSearchParams(location.search).get('demo'); // null without ?demo
   if (DEMO !== null) {
     FEATURES.qrCode = true;
     FEATURES.askToShare = true;
-    if (/-email/.test(DEMO)) FEATURES.writeEmail = true; // ?demo=confirmed-email
-    if (/-copy/.test(DEMO)) FEATURES.copyText = true;    // ?demo=confirmed-email-copy
+    FEATURES.writeEmail = /-email/.test(DEMO); // ?demo=confirmed-email
+    FEATURES.copyText = /-copy/.test(DEMO);    // ?demo=confirmed-email-copy
   }
 
   // The email a signer can send to colleagues (FEATURES.writeEmail), in the signer's language.
@@ -499,7 +499,7 @@
     if (DEMO === null) return;
     var notice = document.createElement('p');
     notice.className = 'demo-notice';
-    notice.innerHTML = '<strong>Demo.</strong> This page shows features that are not live yet. <a href="demo/index.html">All demos</a>';
+    notice.innerHTML = '<strong>Demo.</strong> Sample screens of the signing flow; nothing here is a real signature. <a href="demo/index.html">All demos</a>';
     var flashEl = document.getElementById('flash');
     flashEl.parentNode.insertBefore(notice, flashEl);
     var lang = hashLang(), m = msgs(lang);
