@@ -1,6 +1,6 @@
 # swiss-academia-on-ai-risks.github.io
 
-Served at https://swiss-academia-on-ai-risks.github.io/
+Served at https://airisk.ch/
 
 - Signing form (Tally): https://tally.so/r/Gez9Wj – opens as a pop-up from the "Sign the letter" button
 - `signing/` – Apps Script for the magic-link confirmation email (setup in `signing/README.md`)

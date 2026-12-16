@@ -6,7 +6,7 @@ The site stays a static GitHub Pages site. The signing flow:
    After submitting, the pop-up closes and a thank-you message is shown on the page.
 2. Tally's Google Sheets integration writes the submission to a Google Sheet.
 3. `Code.gs` (Apps Script bound to that sheet) checks for new rows every minute and emails each signer
-   a confirmation link: `https://swiss-academia-on-ai-risks.github.io/?confirm=<Submission ID>&t=<token>#<lang>`.
+   a confirmation link: `https://airisk.ch/?confirm=<Submission ID>&t=<token>#<lang>`.
 4. Opening the link lands on the letter page, which calls the Apps Script web app. The script checks the
    token and fills in "Confirmed at" in the sheet. The page shows "your signature is confirmed".
 
@@ -23,7 +23,7 @@ Confirmation runs through page JavaScript and not a plain GET to the script, so 
 2. **Tally form → add a hidden field** named `lang` (the page passes `en`/`de`/`fr`/`it`; the email is sent in that language).
 3. **Tally → Settings → Email notifications → Respondent**: turn off the "reply to confirm" email (if it is enabled),
    and change the form intro text from "reply to confirm" to "click the link in the email".
-   While editing the intro, also check the link to the letter: it currently points to swiss-faculty-on-ai-risks.github.io.
+   While editing the intro, also check the link to the letter: it should point to https://airisk.ch/.
 4. Open the sheet → **Extensions → Apps Script**, paste `Code.gs`, set `REPLY_TO` if you want, save.
 5. In the editor run `setup` once (grant the permissions). It adds the columns "Confirmation email sent" and "Confirmed at"
    and a 1-minute trigger.

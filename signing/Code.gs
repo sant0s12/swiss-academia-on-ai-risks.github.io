@@ -17,7 +17,7 @@
  * Setup: see signing/README.md.
  */
 
-var SITE_URL = 'https://swiss-academia-on-ai-risks.github.io/';
+var SITE_URL = 'https://airisk.ch/';
 var SENDER_NAME = 'Open Letter from Swiss Academia on AI Risk';
 var REPLY_TO = ''; // optional, e.g. a contact address of the organisers
 
