@@ -765,7 +765,9 @@
   //   copyText:   with writeEmail, a small "copy the text" link next to it, for webmail users.
   // true = live for everyone. With ?demo in the URL, the demo variant decides, for that visit only.
   var FEATURES = { qrCode: true, askToShare: true, writeEmail: true, copyText: true };
-  var DEMO = new URLSearchParams(location.search).get('demo'); // null without ?demo
+  // ?demo works everywhere except on the live site (airisk.ch), e.g. on localhost.
+  var LIVE = /(^|\.)airisk\.ch$/.test(location.hostname);
+  var DEMO = LIVE ? null : new URLSearchParams(location.search).get('demo'); // null without ?demo
   if (DEMO !== null) {
     FEATURES.qrCode = true;
     FEATURES.askToShare = true;

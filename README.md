@@ -2,10 +2,20 @@
 
 Served at https://airisk.ch/
 
+## Publishing
+
+Every push to `main` publishes the site through GitHub Pages (`.github/workflows/pages.yml`). Only the files the workflow lists go live: `index.html`, the icons, `og-image.png` and `statement.pdf`. Everything else (`demo/`, `signing/`, `pdf-source.html`, the READMEs) stays in the repository only. A new file the page needs must be added to the `cp` line in the workflow.
+
+One-time setup, in the repository's Settings → Pages: set "Source" to "GitHub Actions" and "Custom domain" to `airisk.ch`.
+
+To try the site locally, run `python3 -m http.server` in the repository and open http://localhost:8000/.
+
+## Files
+
 - Signing form (Tally): https://tally.so/r/Gez9Wj – opens as a pop-up from the "Sign the letter" button
 - `signing/` – Apps Script for the magic-link confirmation email (setup in `signing/README.md`)
 - `index.html` – the open letter page: one page, four languages (tabs at the top; `#de`, `#fr`, `#it` in the link open that language, otherwise the browser language decides). Page labels in other languages are in `I18N` near the end of the file.
-- `demo/` – the signing-flow screens with sample data (`?demo` in the URL); the parts are switched on and off with `FEATURES` in `index.html`. Overview: `demo/index.html`. Regenerate the email snapshots there with `node demo/render-emails.js`
+- `demo/` – the signing-flow screens with sample data (`?demo` in the URL); the parts are switched on and off with `FEATURES` in `index.html`. Overview: `demo/index.html`. Not published, and `?demo` does nothing on airisk.ch: open the demos on a local copy (http://localhost:8000/demo/). Regenerate the email snapshots there with `node demo/render-emails.js`
 - `statement.pdf` – downloadable, printable PDF (QR code links to the site)
 - `pdf-source.html` – source for the PDF. Regenerate with:
 
