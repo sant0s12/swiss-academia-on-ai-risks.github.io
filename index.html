@@ -874,7 +874,7 @@
   function msgs(lang) { return MSG[lang] || MSG.en; }
   function hashLang() { var l = (location.hash || '').slice(1); return MSG[l] ? l : 'en'; }
 
-  document.querySelectorAll('.sign-btn').forEach(function (btn) {
+  document.querySelectorAll('.sign-btn, .secbar-sign').forEach(function (btn) {
     btn.addEventListener('click', function (ev) {
       if (!window.Tally) return; // widget not loaded: fall back to the plain link
       ev.preventDefault();
